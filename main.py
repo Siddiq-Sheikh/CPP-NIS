@@ -228,7 +228,7 @@ class MainApp(tk.Tk):
         self.atk_output.delete(1.0, tk.END)
         self.atk_output.insert(tk.END, "Running known-plaintext attack (unknown offset)...\n")
         self.update_idletasks()
-        res = attack_tools.known_plaintext_attack(known, cipher, max_vig_keylen=max_vkey)
+        res = attack_tools.known_plaintext_attack(known, cipher)
         self.atk_output.insert(tk.END, res)
 
     def run_demo(self):
