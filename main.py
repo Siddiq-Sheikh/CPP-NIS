@@ -10,7 +10,7 @@ SAMPLE = ("THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG MANY TIMES AS IT RUNS ACR
 "SCENE THE CHILDREN CLAP AND LAUGH WHILE BIRDS CALL FROM THE TREES THE SKY IS CLEAR AND THE "
 "AIR SMELLS OF CUT GRASS AND WARM EARTH")
 
-max_vkey = 10
+max_vkey = 20
 
 class MainApp(tk.Tk):
     def __init__(self):
@@ -44,7 +44,7 @@ class MainApp(tk.Tk):
 
         key_row = ttk.Frame(top)
         key_row.pack(fill=tk.X, pady=(6,0))
-        ttk.Label(key_row, text="Vigenere key (min 1 char):").pack(side=tk.LEFT)
+        ttk.Label(key_row, text="Vigenere key (min 10 char):").pack(side=tk.LEFT)
         self.vkey_var = tk.StringVar(value="SAMPLEKEYX")
         ttk.Entry(key_row, textvariable=self.vkey_var, width=36).pack(side=tk.LEFT, padx=6)
 
@@ -117,12 +117,12 @@ class MainApp(tk.Tk):
     #         return False
     #     return True
     def validate_vkey(self, key):
-        if len(key) < 1:
-            messagebox.showerror("Key Error", "Vigenere key must be at least 1 character long.")
+        if len(key) < 10:
+            messagebox.showerror("Key Error", "Vigenere key must be at least 10 character long.")
             return False
         # Add this line to check maximum key length
         if len(key) > max_vkey:
-            messagebox.showerror("Key Error", "Vigenere key must be at most 10 characters long.")
+            messagebox.showerror("Key Error", "Vigenere key must be at most 20 characters long.")
             return False
         # ensure uppercase A-Z
         if any(ch not in ALPH for ch in key.upper()):
